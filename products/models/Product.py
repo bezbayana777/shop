@@ -11,16 +11,6 @@ class Style(Base):
     style_id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column()
 
-
-class Brand(Base):
-    __tablename__ = 'brands'
-
-    brand_id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column()
-    country: Mapped[str] = mapped_column()
-    founder: Mapped[str] = mapped_column()
-
-
 class Product(Base):
     __tablename__ = 'products'
 
@@ -31,3 +21,19 @@ class Product(Base):
     style_id: Mapped[int] = mapped_column(ForeignKey('styles.style_id'))
     brand_id: Mapped[int] = mapped_column(ForeignKey('brands.brand_id'))
     created_at: Mapped[datetime] = mapped_column(default=datetime.now)
+
+
+class Color(Base):
+    __tablename__ = 'colors'
+
+    color_id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column()
+
+class ProductImage(Base):
+    __tablename__ = 'products_images'
+
+    image_id: Mapped[int] = mapped_column(primary_key=True)
+    product_id: Mapped[int] = mapped_column(ForeignKey('products.product_id'))
+    color_id: Mapped[int] = mapped_column(ForeignKey('colors.color_id'))
+    image_url: Mapped[str] = mapped_column()
+    is_main: Mapped[bool] = mapped_column(default=False)
