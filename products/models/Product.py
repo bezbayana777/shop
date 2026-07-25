@@ -1,6 +1,8 @@
 from datetime import datetime
+from typing import List
+
 from sqlalchemy import ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
 
@@ -21,6 +23,8 @@ class Product(Base):
     style_id: Mapped[int] = mapped_column(ForeignKey('styles.style_id'))
     brand_id: Mapped[int] = mapped_column(ForeignKey('brands.brand_id'))
     created_at: Mapped[datetime] = mapped_column(default=datetime.now)
+
+    images: Mapped[List["ProductImage"]] = relationship(lazy="selectin")
 
 
 class Color(Base):

@@ -8,4 +8,3 @@ class PaginationParams(BaseModel):
     def offset(self) -> int:
         return (self.page - 1) * self.size
 
-    

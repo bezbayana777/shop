@@ -1,9 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.ext.asyncio import AsyncSession
 
-from database import get_db, SessionDep
-from products.services.ProductService import ProductService
-from products.schemas.products import PaginationParams
+from database import SessionDep
+from products.product_service import ProductService
+from products.schemas import PaginationParams
 
 products_router = APIRouter()
 

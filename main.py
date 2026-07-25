@@ -1,14 +1,18 @@
-import asyncio
+
 from contextlib import asynccontextmanager
 
 import uvicorn
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
 from brands.routers.brands import brands_router
 from database import  db
-from products.routers.products import products_router
+from products.router import products_router
+from users.routers.user import user_router
 
+load_dotenv()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -35,8 +39,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 app.include_router(products_router, prefix="/products")
 app.include_router(brands_router, prefix="/brands")
+app.include_router(user_router, prefix="/users")
+
 
 @app.get("/")
 async def root():

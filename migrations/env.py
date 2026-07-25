@@ -13,6 +13,7 @@ from database import Base
 # Alembic увидит только те таблицы, чьи классы были импортированы!
 from products.models.Product import Product, Style # Импортируй все свои модели
 from brands.models.Brand import Brand
+from users.models.user import User
 load_dotenv()
 
 # Получаем асинхронный URL (должен начинаться с postgresql+asyncpg://)
